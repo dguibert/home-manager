@@ -1,5 +1,6 @@
 {
   pkgs,
+  activationPkgs,
   config,
   lib,
   ...
@@ -187,7 +188,7 @@ in
 
         storeDir = lib.escapeShellArg builtins.storeDir;
 
-        legacyCheckScript = pkgs.replaceVars ./files/check-link-targets.sh {
+        legacyCheckScript = activationPkgs.replaceVars ./files/check-link-targets.sh {
           inherit (config.lib.bash) initHomeManagerLib;
           inherit forcedPaths storeDir;
         };
@@ -260,7 +261,7 @@ in
       let
         storeDir = lib.escapeShellArg builtins.storeDir;
 
-        legacyLink = pkgs.writeShellScript "link" ''
+        legacyLink = activationPkgs.writeShellScript "link" ''
           ${config.lib.bash.initHomeManagerLib}
 
           newGenFiles="$1"
